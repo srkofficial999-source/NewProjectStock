@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+aioredis
+pandas
+numpy
+aiohttp
+apscheduler

@@ -1,0 +1,18 @@
+version: "3.8"
+services:
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+  backend:
+    build: ./backend
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      ADMIN_API_KEY: "change_this"
+    depends_on: ["redis"]
+  streamlit:
+    build: ./dashboard
+    environment:
+      BACKEND_URL: "http://backend:8000"
+      ADMIN_API_KEY: "change_this"
+    ports: ["8501:8501"]
+    depends_on: ["backend","redis"]
